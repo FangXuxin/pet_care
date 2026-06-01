@@ -17,6 +17,8 @@
     <li><a href="#pricing">价格</a></li>
     <li><a href="#about">关于我们</a></li>
     <li><a href="#booking">预约</a></li>
+    <li><a href="#my">我的</a></li>
+    <li id="adminNav" style="display:none;"><a href="#admin">管理</a></li>
   </ul>
   <div class="hamburger" id="hamburger">
     <span></span><span></span><span></span>
@@ -174,53 +176,97 @@
     </div>
     <div class="booking-wrapper">
       <form class="booking-form" id="bookingForm">
-        <div class="form-row">
-          <div class="form-group">
-            <label>您的姓名 *</label>
-            <input type="text" placeholder="请输入姓名" required>
+        <div class="form-group">
+          <label>宠物选择 *</label>
+          <select id="petSelect" required>
+            <option value="">请先登录</option>
+            <option value="new">+ 新建宠物</option>
+          </select>
+        </div>
+        <div id="newPetFields" style="display:none;">
+          <div class="form-row">
+            <div class="form-group">
+              <label>宠物名字 *</label>
+              <input type="text" id="newPetName" placeholder="毛孩子叫什么？">
+            </div>
+            <div class="form-group">
+              <label>品种</label>
+              <input type="text" id="newPetBreed" placeholder="如：英短、泰迪">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>类型</label>
+              <select id="newPetSpecies">
+                <option>🐱 猫</option>
+                <option>🐶 狗</option>
+                <option>🐰 其他</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>年龄(岁)</label>
+              <input type="number" id="newPetAge" placeholder="0" min="0" step="0.5">
+            </div>
           </div>
           <div class="form-group">
-            <label>联系电话 *</label>
-            <input type="tel" placeholder="请输入电话" required>
+            <label>备注</label>
+            <input type="text" id="newPetNotes" placeholder="性格、健康等备注">
           </div>
         </div>
         <div class="form-row">
-          <div class="form-group">
-            <label>宠物类型 *</label>
-            <select required>
-              <option value="">请选择</option>
-              <option>🐱 猫咪</option>
-              <option>🐶 小型犬（＜10kg）</option>
-              <option>🐕 中型犬（10-25kg）</option>
-              <option>🐩 大型犬（＞25kg）</option>
-              <option>🐰 其他小宠</option>
-            </select>
-          </div>
           <div class="form-group">
             <label>服务项目 *</label>
-            <select required>
-              <option value="">请选择</option>
-              <option>基础洗浴</option>
-              <option>精致美容</option>
-              <option>宠物SPA</option>
-              <option>口腔护理</option>
-              <option>泪痕护理</option>
-              <option>寄养看护</option>
+            <select required id="serviceSelect">
+              <option value="">加载中...</option>
             </select>
           </div>
-        </div>
-        <div class="form-row">
           <div class="form-group">
             <label>期望日期 *</label>
             <input type="date" required>
           </div>
-          <div class="form-group">
-            <label>备注</label>
-            <input type="text" placeholder="如有特殊需求请备注">
-          </div>
+        </div>
+        <div class="form-group">
+          <label>备注</label>
+          <input type="text" placeholder="如有特殊需求请备注" class="booking-note">
         </div>
         <button type="submit" class="btn btn-primary">提交预约</button>
       </form>
+    </div>
+  </div>
+</section>
+
+<!-- 我的 -->
+<section id="my">
+  <div class="container">
+    <div class="section-title">
+      <h2>我的</h2>
+      <div class="line"></div>
+      <p>管理宠物档案 & 查看预约记录</p>
+    </div>
+    <div class="my-grid">
+      <div class="my-card">
+        <h3>🐾 我的宠物</h3>
+        <div id="myPetsList"><p style="text-align:center;color:#8b7355;">请先登录查看</p></div>
+        <button class="btn btn-outline btn-add-pet" id="btnAddPet" style="margin-top:16px;width:100%;text-align:center;">+ 添加宠物</button>
+      </div>
+      <div class="my-card">
+        <h3>📅 我的预约</h3>
+        <div id="myBookingsList"><p style="text-align:center;color:#8b7355;">请先登录查看</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 管理员面板 -->
+<section id="admin" style="display:none;">
+  <div class="container">
+    <div class="section-title">
+      <h2>管理面板</h2>
+      <div class="line"></div>
+      <p>管理全部预约</p>
+    </div>
+    <div class="admin-panel">
+      <div id="adminBookingsList"><p style="text-align:center;color:#8b7355;">加载中...</p></div>
     </div>
   </div>
 </section>
@@ -246,6 +292,7 @@
         <li><a href="#pricing">价格</a></li>
         <li><a href="#about">关于我们</a></li>
         <li><a href="#booking">在线预约</a></li>
+        <li><a href="#my">我的</a></li>
       </ul>
     </div>
   </div>
@@ -254,6 +301,7 @@
   </div>
 </footer>
 
+<script src="js/api.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

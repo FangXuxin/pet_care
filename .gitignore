@@ -1,5 +1,7 @@
+
 # Dependencies
 node_modules/
+venv/
 
 # Build output
 dist/
@@ -34,3 +36,12 @@ npm-debug.log*
 # Temp files
 *.tmp
 *.temp
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Database
+data/*.db
